@@ -57,14 +57,71 @@ La interfaz muestra 3 secciones principales:
 2.  **Búsqueda en Grafos:** Ingreso de listas de adyacencia y nodos origen/destino para comparar rutas. Muestra el grafo renderizado y una tabla con costos, tiempos y nodos visitados.
 3.  **Algoritmos de Ordenamiento:** Selección interactiva de algoritmos (Bubble, Merge, Quick, etc.) para ordenar un conjunto de datos, visualizando los tiempos de procesamiento en una gráfica en pantalla.
 
-## Instrucciones de Ejecución
-Para desplegar el proyecto localmente, ejecuta los siguientes comandos en la terminal desde la raíz del repositorio:
+# EduLang v2.0 - Sistema Integrador de Algoritmos y Lenguajes
 
-1. **Activar el entorno virtual:**
+EduLang es una plataforma interactiva diseñada para la evaluación empírica y didáctica de algoritmos avanzados, lenguajes formales y teoría de la computación. 
+
+Esta herramienta permite auditar la complejidad, memoria y tiempo de ejecución de diversos problemas clásicos mediante un backend de alto rendimiento en **FastAPI** y una interfaz interactiva con **Chart.js** y **Vis.js**.
+
+## 👥 Equipo de Desarrollo (Identificación)
+* **Proyecto:** EduLang (Sistema Integrador de Algoritmos)
+* **Integrantes:**
+  * Rogelio Sotomayor Carrasco
+  * [Nombre de tu compañero 2 - BORRAR SI ESTÁS SOLO]
+  * [Nombre de tu compañero 3 - BORRAR SI ESTÁS SOLO]
+
+---
+
+## 🛠️ Arquitectura y Tecnologías (Categoría 1)
+* **Backend:** FastAPI (Python 3.9+) con controladores REST completamente desacoplados.
+* **Validación de Datos:** Uso estricto de **Pydantic** (`schemas.py`) para la sanitización de payloads JSON de entrada y salida, garantizando el rechazo automático de tipos inválidos (Errores 422).
+* **Instrumentación y Métricas:** Medición empírica en todos los endpoints utilizando `time.perf_counter` para milisegundos exactos y `tracemalloc` para la huella de memoria en KB.
+* **Auditoría Estática:** Integración del módulo nativo `ast` de Python para el análisis sintáctico de profundidad de bucles.
+* **Frontend:** HTML5, TailwindCSS, renderizado de grafos y autómatas con **Vis.js** y gráficas de rendimiento con **Chart.js**.
+
+---
+
+## 🧩 Módulos Algorítmicos Base y Avanzados (Categorías 2 y 3)
+
+El sistema integra 5 módulos de evaluación determinista:
+1. **Autómatas (Regex → AFN-ε → AFD):** Conversión simulada y validación de cadenas con traza interactiva de estados paso a paso.
+2. **Búsqueda en Grafos (A*, Dijkstra, BFS, DFS):** Benchmark en tiempo real evaluando el impacto de heurísticas vs. costo acumulado en un mismo grafo.
+3. **Auditoría de Complejidad y TSP (P vs NP):** Estimación de la cota asintótica mediante AST y evaluación empírica del Problema del Agente Viajero (Exacto $O(n!)$ vs Voraz $O(n^2)$).
+4. **Corte de Varillas:** Optimización mediante Programación Dinámica (Tabulación $O(n^2)$) con reconstrucción de cortes, superando la limitación de la recursión pura ($O(2^n)$).
+5. **Algoritmos Probabilistas:** Test de primalidad de Miller-Rabin (Monte Carlo evaluando certeza teórica) frente a Quicksort Aleatorizado (Las Vegas garantizando solución exacta).
+
+---
+
+## 🤖 Capa de Explicabilidad Asistida por IA (Categoría 4)
+Para garantizar la continuidad operativa ante fallas de red o indisponibilidad de la API del LLM, EduLang implementa un robusto **Mecanismo de Respaldo (Fallback)**. 
+Ante una desconexión simulada, el sistema genera automáticamente plantillas explicativas deterministas y didácticas, extrayendo las métricas directamente del JSON de salida para explicar el comportamiento algorítmico a estudiantes sin incurrir en alucinaciones.
+
+---
+
+## 🚀 Instrucciones Explícitas de Despliegue (Local en macOS/Linux)
+
+1. **Clonar el repositorio:**
    ```bash
+   git clone <URL_DEL_REPOSITORIO>
+   cd ProyectoLenguaje
+   ```
+
+2. **Crear y activar entorno virtual:**
+   ```bash
+   python3 -m venv .venv
    source .venv/bin/activate
-## Ejecución
-```bash
-source .venv/bin/activate
-pip install -r requirements.txt
-python3 -m uvicorn main:app --reload --port 8001
+   ```
+
+3. **Instalar dependencias requeridas:**
+   ```bash
+   pip install fastapi uvicorn pydantic
+   ```
+
+4. **Ejecutar el servidor Uvicorn:**
+   ```bash
+   uvicorn main:app --reload --port 8001
+   ```
+
+5. **Acceder a la aplicación:**
+   * **Interfaz Interactiva UI:** Abre `http://127.0.0.1:8001` en tu navegador (Safari/Chrome).
+   * **Documentación Técnica API:** Accede a `http://127.0.0.1:8001/docs` para visualizar los esquemas en Swagger UI.
